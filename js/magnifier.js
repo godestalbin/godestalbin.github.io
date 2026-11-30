@@ -178,7 +178,11 @@ function restoreMagnifierDecorations() {
             perPixelTargetFind: false
         });
         object.setCoords();
-        const { shadow } = getMagnifierBorderParts(object);
+        let { shadow } = getMagnifierBorderParts(object);
+        if (!shadow && object.fuzeMagnifierRole === "lens") {
+            createMagnifierBorder(object, "lens", object.fuzeMagnifierBorderEnabled, true);
+            ({ shadow } = getMagnifierBorderParts(object));
+        }
         if (shadow && object.fuzeMagnifierRole === "lens") {
             syncMagnifierBorder(object);
         }
@@ -330,16 +334,41 @@ function buildMagnifierConnector(source, lens, id) {
     const dy = lensCenter.y - sourceCenter.y;
     let points;
 
+    // Le lien doit rejoindre le côté droit de la lentille, sans empiéter
+    // sur ses coins arrondis. La marge inclut le rayon et la moitié de la
+    // bordure : elle reste donc cohérente lorsque l'épaisseur change.
+    const lensRadius = getMagnifierCornerRadius(lens);
+    const lensBorder = lens.fuzeMagnifierBorderEnabled === false
+        ? 1
+        : Math.max(1, Number(lens.fuzeMagnifierBorderWidth) || 1);
+    const inset = Math.min(
+        lensRadius + lensBorder / 2,
+        Math.max(0, Math.min(lens.getBoundingRect().width, lens.getBoundingRect().height) / 2)
+    );
+    const lensEdge = (first, second, horizontal) => {
+        const a = { x: lensCorners[first].x, y: lensCorners[first].y };
+        const b = { x: lensCorners[second].x, y: lensCorners[second].y };
+        const length = Math.hypot(b.x - a.x, b.y - a.y);
+        const amount = Math.min(inset, length / 2);
+        if (length > 0) {
+            const ux = (b.x - a.x) / length;
+            const uy = (b.y - a.y) / length;
+            a.x += ux * amount; a.y += uy * amount;
+            b.x -= ux * amount; b.y -= uy * amount;
+        }
+        return [a, b];
+    };
+
     if (Math.abs(dx) >= Math.abs(dy)) {
         // Loupe à droite ou à gauche de la zone source.
         points = dx >= 0
-            ? [sourceCorners[1], lensCorners[0], lensCorners[3], sourceCorners[2]]
-            : [sourceCorners[0], lensCorners[1], lensCorners[2], sourceCorners[3]];
+            ? [sourceCorners[1], ...lensEdge(0, 3, false), sourceCorners[2]]
+            : [sourceCorners[0], ...lensEdge(1, 2, false), sourceCorners[3]];
     } else {
         // Loupe au-dessous ou au-dessus de la zone source.
         points = dy >= 0
-            ? [sourceCorners[3], sourceCorners[2], lensCorners[1], lensCorners[0]]
-            : [sourceCorners[0], sourceCorners[1], lensCorners[2], lensCorners[3]];
+            ? [sourceCorners[3], sourceCorners[2], ...lensEdge(1, 0, true)]
+            : [sourceCorners[0], sourceCorners[1], ...lensEdge(2, 3, true)];
     }
 
     const oldConnector = canvas.getObjects().find(object =>

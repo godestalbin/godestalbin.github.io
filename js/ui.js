@@ -438,6 +438,9 @@ function updateSelectedObject(source = null) {
                 const width = widthWasEdited ? newWidth : (item.fuzeCalloutStrokeWidth || newWidth);
                 const fill = getHighlightFillColor(color, alpha);
                 if (contour) contour.set({ fill, stroke: color, strokeWidth: width });
+                const calloutShadow = canvas.getObjects().find(part =>
+                    part.fuzeCalloutId === item.fuzeCalloutId && part.fuzeCalloutPart === "shadow");
+                if (calloutShadow) calloutShadow.set({ stroke: color, strokeWidth: width });
                 const anchorHandle = canvas.getObjects().find(part =>
                     part.fuzeCalloutId === item.fuzeCalloutId && part.fuzeCalloutRole === "anchor");
                 if (anchorHandle && colorWasEdited) anchorHandle.set({ stroke: color });
@@ -584,6 +587,9 @@ function updateSelectedObject(source = null) {
         const width = source === "strokeWidth" ? getStrokeWidth() : (object.fuzeCalloutStrokeWidth || getStrokeWidth());
         const fill = getHighlightFillColor(color, alpha);
         if (contour) contour.set({ fill, stroke: color, strokeWidth: width });
+        const calloutShadow = canvas.getObjects().find(part =>
+            part.fuzeCalloutId === object.fuzeCalloutId && part.fuzeCalloutPart === "shadow");
+        if (calloutShadow) calloutShadow.set({ stroke: color, strokeWidth: width });
         const anchorHandle = canvas.getObjects().find(part =>
             part.fuzeCalloutId === object.fuzeCalloutId && part.fuzeCalloutRole === "anchor");
         if (anchorHandle && source === "color") anchorHandle.set({ stroke: color });

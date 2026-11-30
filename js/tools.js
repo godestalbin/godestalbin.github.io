@@ -3349,30 +3349,70 @@
         const box = group.getObjects().find(part => part.fuzeCalloutPart === 'box');
         if (!box) return;
 
-        // Le contour est un objet canvas indépendant du groupe. Ainsi, sa
-        // géométrie peut être recalculée pendant le déplacement sans modifier
-        // les dimensions/l'origine du groupe (source du décalage précédent).
+        // Le contour et son ombre restent des décorations non interactives,
+        // indépendantes du groupe texte/boîte. On ne touche donc jamais à la
+        // géométrie ni aux contrôles du groupe lors de leur actualisation.
         const rect = box.getBoundingRect();
-        const oldContour = canvas.getObjects().find(part =>
-            part.fuzeCalloutId === group.fuzeCalloutId && part.fuzeCalloutPart === 'contour');
-        if (oldContour) canvas.remove(oldContour);
+        const oldParts = canvas.getObjects().filter(part =>
+            part.fuzeCalloutId === group.fuzeCalloutId &&
+            (part.fuzeCalloutPart === 'contour' || part.fuzeCalloutPart === 'shadow'));
+        if (oldParts.length) canvas.remove(...oldParts);
 
-        const contour = new fabric.Path(getCalloutContourPath(rect, group.fuzeCalloutAnchor), {
-            fill: getHighlightFillColor(group.fuzeCalloutColor || '#4751e1', group.fuzeCalloutOpacity ?? 0.3),
-            stroke: group.fuzeCalloutColor || '#4751e1',
-            strokeWidth: group.fuzeCalloutStrokeWidth || 2,
-            strokeUniform: true, strokeLineJoin: 'round', strokeLineCap: 'round',
-            shadow: makeOuterShapeShadow(), objectCaching: false,
-            selectable: false, evented: false, originX: 'left', originY: 'top'
+        const pathData = getCalloutContourPath(rect, group.fuzeCalloutAnchor);
+        const color = group.fuzeCalloutColor || '#4751e1';
+        const strokeWidth = group.fuzeCalloutStrokeWidth || 2;
+
+        // Ombre portée douce : le trait source a exactement la même largeur et
+        // la même couleur que le contour final. Il ne crée donc pas de large
+        // bande grise visible à l'intérieur de la bulle. Seul son flou dépasse.
+        const shadow = new fabric.Path(pathData, {
+            fill: 'rgba(0,0,0,0)',
+            stroke: color,
+            strokeWidth,
+            strokeUniform: true,
+            strokeLineJoin: 'round', strokeLineCap: 'round',
+            shadow: new fabric.Shadow({
+                color: 'rgba(0,0,0,0.48)',
+                blur: 8,
+                offsetX: 0,
+                offsetY: 0,
+                affectStroke: true,
+                affectFill: false
+            }),
+            objectCaching: false,
+            selectable: false, evented: false,
+            hasControls: false, hasBorders: false,
+            hoverCursor: 'default', moveCursor: 'default',
+            originX: 'left', originY: 'top'
+        });
+        shadow.fuzeCalloutPart = 'shadow';
+        shadow.fuzeCalloutId = group.fuzeCalloutId;
+
+        // Le remplissage et le trait coloré restent sur un seul objet, comme
+        // avant. Cela conserve l'opacité du fond et le comportement visuel.
+        const contour = new fabric.Path(pathData, {
+            fill: getHighlightFillColor(color, group.fuzeCalloutOpacity ?? 0.3),
+            stroke: color,
+            strokeWidth,
+            strokeUniform: true,
+            strokeLineJoin: 'round', strokeLineCap: 'round',
+            objectCaching: false,
+            selectable: false, evented: false,
+            hasControls: false, hasBorders: false,
+            hoverCursor: 'default', moveCursor: 'default',
+            originX: 'left', originY: 'top'
         });
         contour.fuzeCalloutPart = 'contour';
         contour.fuzeCalloutId = group.fuzeCalloutId;
 
-        // Le contour doit rester immédiatement sous son groupe. Le groupe
-        // contient la boîte puis le texte : le texte est donc toujours au-dessus.
+        // Empilement impératif : ombre, contour, puis groupe (texte au-dessus).
+        // Les deux décorations sont non sélectionnables et ne capturent aucun clic.
+        canvas.add(shadow);
         canvas.add(contour);
         const groupIndex = canvas.getObjects().indexOf(group);
-        canvas.moveObjectTo(contour, Math.max(0, groupIndex));
+        canvas.moveObjectTo(shadow, Math.max(0, groupIndex));
+        canvas.moveObjectTo(contour, Math.max(0, groupIndex + 1));
+        shadow.setCoords();
         contour.setCoords();
     }
 
