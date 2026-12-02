@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <!-- Analytics and advertising are loaded only on a hosted site.
     This avoids waiting for third-party requests when testing via file:// locally. -->
@@ -22,16 +22,25 @@
           document.head.appendChild(adsScript);
       }
   </script>  
+  <script>
+    // Keep the English page crawlable at the root URL, while sending French-speaking
+    // visitors to the dedicated French page. The language switch remains available.
+    (() => {
+      const language = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+      if (language.toLowerCase().startsWith("fr") && location.pathname === "/") {
+        location.replace("/fr/");
+      }
+    })();
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fuze – Free online image screenshot annotation tool</title>
+  <title>Fuze – Free Online Image Annotation Tool</title>
+  <link rel="canonical" href="https://fuze-image.fr/">
+  <link rel="alternate" hreflang="fr" href="https://fuze-image.fr/fr/">
+  <link rel="alternate" hreflang="en" href="https://fuze-image.fr/">
+  <link rel="alternate" hreflang="x-default" href="https://fuze-image.fr/">
   <meta name="description"
-        content="Annotate images and screenshots online for free
-        Load or copy paste one or several images or screenshots
-        Add arrows, text, shapes, highlights and blur sensitive details
-        Customize your annotations with various tools like stamps, magnifier, custom colors
-        Export your images as PNG or copy it in the clipboard to reuse elsewhere
-        Save your annotated images in Fuze file to continue editing later">
+        content="Annotate images and screenshots online for free with Fuze. Add arrows, callouts, text, shapes, highlights, stamps and blur sensitive details. Work directly in your browser, with no uploads or account required. Save editable .fuze projects and export your images as PNG.">
   <link rel="icon" type="image/png" href="favicon.png">  
   <style>
     :root {
@@ -74,6 +83,15 @@
     }
     .navlinks { display: flex; align-items: center; gap: 30px; color: #586258; font-size: .93rem; font-weight: 650; }
     .navlinks a:hover { color: var(--green); }
+
+    .language-mobile {
+      display: none;
+      color: var(--green);
+      font-size: .82rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       border: 0; border-radius: 999px; padding: 13px 21px; font-weight: 800;
@@ -251,6 +269,7 @@
       .wrap { width: min(100% - 32px, 1160px); }
       nav { min-height: 66px; }
       .navlinks { display: none; }
+      .language-mobile { display: inline-flex; }
       .nav-cta { padding: 10px 15px; font-size: .86rem; }
       .hero { padding: 55px 0 60px; }
       .hero-grid { gap: 38px; }
@@ -284,67 +303,69 @@
 <body>
   <header class="topbar">
     <div class="wrap">
-      <nav aria-label="Navigation principale">
-        <a class="brand" href="#accueil" aria-label="Fuze, accueil"><span class="brand-mark">F</span> fuze</a>
+      <nav aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Fuze home"><span class="brand-mark">F</span> fuze</a>
         <div class="navlinks">
-          <a href="#fonctionnalites">La vidéo</a>
-          <a href="#comment">Comment ça marche</a>
-          <a href="#projets">Vos projets</a>
+          <a href="/fr/" lang="fr" aria-label="Version française">FR</a>
+          <a href="#features-video">Video</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#projects">Features</a>
         </div>
         <!-- Remplacez #demarrer par l'URL réelle de votre application Fuze. -->
-        <a class="btn btn-dark nav-cta" href="fuze.html">Essayer Fuze <span aria-hidden="true">↗</span></a>
+        <a class="btn btn-dark nav-cta" href="/fuze.html">Try Fuze <span aria-hidden="true">↗</span></a>
+        <a class="language-mobile" href="/fr/" lang="fr" aria-label="French version">FR</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="accueil">
+    <section class="hero" id="home">
       <div class="wrap hero-grid">
         <div>
-          <div class="eyebrow">L’annotation visuelle, tout simplement</div>
-          <h1>Montrez ce que vous voulez dire. <span>Clairement.</span></h1>
-          <p class="hero-copy">Une image vaut mille mots. Avec Fuze, ajoutez des flèches, des formes, des textes et des repères directement sur vos images pour faire passer votre message sans ambiguïté.</p>
+          <div class="eyebrow">Visual annotation, made simple</div>
+          <h1>Show exactly what you mean. <span>Clearly.</span></h1>
+          <p class="hero-copy">A picture is worth a thousand words. With Fuze, add arrows, shapes, text and markers directly to your images to get your message across clearly.</p>
           <div class="hero-actions">
-            <a class="btn btn-yellow" href="#demarrer">Découvrir Fuze <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="#fonctionnalites">Voir la vidéo</a>
+            <a class="btn btn-yellow" href="#get-started">Discover Fuze <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="#features-video">Watch the video</a>
           </div>
-          <p class="micro">Un espace de travail visuel pour expliquer, commenter et guider.</p>
+          <p class="micro">A visual workspace to explain, comment and guide.</p>
         </div>
 
         <div class="visual" aria-label="Aperçu illustratif d'une image annotée dans Fuze">
-          <div class="float-tag tag-one">✦ Vos idées, en évidence</div>
+          <div class="float-tag tag-one">✦ Make your ideas stand out</div>
           <div class="editor">
-            <div class="editor-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="editor-name">Fuze · Espace d’annotation</span></div>
+            <div class="editor-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="editor-name">Fuze · Annotation workspace</span></div>
             <div class="editor-body">
-              <img class="demo-screen" src="images/Fuze - Fake screen demo.png" alt="Capture d’écran de démonstration de Fuze">
+              <img class="demo-screen" src="/images/Fuze - Fake screen demo.png" alt="Fuze demonstration screenshot">
             </div>
           </div>
-          <div class="float-tag tag-two">✓ Un retour précis, tout de suite</div>
+          <div class="float-tag tag-two">✓ Clear feedback, right away</div>
         </div>
       </div>
     </section>
 
     <div class="trust-strip">
       <div class="wrap trust-inner">
-        <span><b class="check">✓</b> Flèches et formes</span>
-        <span><b class="check">✓</b> Texte et numérotation</span>
-        <span><b class="check">✓</b> Surlignage et flou</span>
-        <span><b class="check">✓</b> Projets éditables .fuze</span>
+        <span><b class="check">✓</b> Arrows and shapes</span>
+        <span><b class="check">✓</b> Text and numbering</span>
+        <span><b class="check">✓</b> Highlights and blur</span>
+        <span><b class="check">✓</b> Editable .fuze projects</span>
       </div>
     </div>
 
-    <section id="fonctionnalites">
+    <section id="features-video">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Découvrez Fuze en quelques minutes</div>
-          <h2>Voyez Fuze en action.</h2>
-          <p>Une présentation vidéo des outils et des possibilités de Fuze.</p>
+          <div class="kicker">Discover Fuze in just a few minutes</div>
+          <h2>See Fuze in action.</h2>
+          <p>A video introduction to Fuze’s tools and capabilities.</p>
         </div>
         <div class="video-container">
           <iframe
             id="fuze-presentation-video"
             data-src="https://www.youtube.com/embed/vMWlY5F4MNY?autoplay=1&amp;mute=1&amp;playsinline=1&amp;rel=0"
-            title="Présentation de Fuze – outil d’annotation d’images"
+            title="Introducing Fuze – image annotation tool"
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -354,120 +375,120 @@
         <noscript>
           <p class="video-fallback">
             <a href="https://youtu.be/vMWlY5F4MNY" target="_blank" rel="noopener noreferrer">
-              Regarder la présentation de Fuze sur YouTube
+              Watch the Fuze presentation on YouTube
             </a>
           </p>
         </noscript>
       </div>
     </section>
 
-    <section class="workflow" id="comment">
+    <section class="workflow" id="how-it-works">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Simple comme bonjour</div>
-          <h2>De l’image au message, en trois étapes.</h2>
-          <p>Pas besoin de longs commentaires : placez vos annotations là où elles sont utiles.</p>
+          <div class="kicker">As easy as 1, 2, 3</div>
+          <h2>From image to message in three steps.</h2>
+          <p>No need for lengthy explanations: place your annotations exactly where they are needed.</p>
         </div>
         <div class="steps">
           <article class="step">
             <div class="step-number">01</div>
-            <h3>Ajoutez votre image</h3>
-            <p>Collez une image dans votre espace de travail pour commencer à la commenter.</p>
+            <h3>Add your image</h3>
+            <p>Paste an image into your workspace to start annotating it.</p>
           </article>
           <article class="step">
             <div class="step-number">02</div>
-            <h3>Annotez à votre rythme</h3>
-            <p>Choisissez un outil, ajoutez vos repères et ajustez couleurs, épaisseur ou transparence.</p>
+            <h3>Annotate at your own pace</h3>
+            <p>Choose a tool, add your markers, and adjust colors, thickness or transparency.</p>
           </article>
           <article class="step">
             <div class="step-number">03</div>
-            <h3>Enregistrez votre travail</h3>
-            <p>Conservez votre composition dans un fichier Fuze éditable pour la retrouver et la modifier plus tard.</p>
+            <h3>Save your work</h3>
+            <p>Save your composition as an editable Fuze file so you can reopen and update it later.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="projets">
+    <section id="projects">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker">Explorez les possibilités</div>
-          <h2>Les fonctionnalités de Fuze.</h2>
-          <p>Des outils simples et pratiques pour annoter vos images, travailler efficacement et partager vos idées.</p>
+          <div class="kicker">Explore the possibilities</div>
+          <h2>Fuze features.</h2>
+          <p>Simple, practical tools to annotate images, work efficiently and share your ideas.</p>
         </div>
 
         <div class="feature-showcase">
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - multi image.png" alt="Plusieurs images réunies dans l’espace de travail Fuze" loading="lazy">
+              <img src="/images/Fuze - multi image.png" alt="Several images arranged in the Fuze workspace" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Travaillez avec plusieurs images</h3>
-              <p>Importez plusieurs images dans un même espace de travail. Déplacez-les, organisez-les et annotez-les ensemble pour comparer des éléments ou présenter une situation dans son ensemble.</p>
+              <h3>Work with multiple images</h3>
+              <p>Bring multiple images into the same workspace. Move, arrange and annotate them together to compare details or present the bigger picture.</p>
             </div>
           </article>
 
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - arrows.png" alt="Exemples de flèches et d’annotations dans Fuze" loading="lazy">
+              <img src="/images/Fuze - arrows.png" alt="Examples of arrows and annotations in Fuze" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Des flèches pour guider le regard</h3>
-              <p>Choisissez parmi différents styles de flèches pour pointer précisément un détail, indiquer un déplacement ou mettre en évidence une zone importante de votre image.</p>
+              <h3>Use arrows to guide the eye</h3>
+              <p>Choose from different arrow styles to point out a detail, indicate movement or highlight an important area of your image.</p>
             </div>
           </article>
 
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - shortcuts.png" alt="Raccourcis clavier disponibles dans Fuze" loading="lazy">
+              <img src="/images/Fuze - shortcuts.png" alt="Keyboard shortcuts available in Fuze" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Gagnez du temps avec les raccourcis clavier</h3>
-              <p>Accédez rapidement aux outils et aux commandes essentielles sans interrompre votre travail. Les raccourcis rendent vos annotations plus fluides et efficaces.</p>
+              <h3>Save time with keyboard shortcuts</h3>
+              <p>Quickly access essential tools and commands without interrupting your work. Keyboard shortcuts make annotating smoother and more efficient.</p>
             </div>
           </article>
 
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - zoom.png" alt="Fonction de zoom de l’espace de travail Fuze" loading="lazy">
+              <img src="/images/Fuze - zoom.png" alt="Zoom feature in the Fuze workspace" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Zoomez pour travailler avec précision</h3>
-              <p>Ajustez le niveau de zoom pour examiner les détails ou retrouver une vue d’ensemble. Vous pouvez ainsi annoter confortablement les petites zones comme les grandes images.</p>
+              <h3>Zoom in for greater precision</h3>
+              <p>Zoom in on an area to make it stand out. Each area can have its own independent border. You can easily adjust the two areas separately to choose what to magnify and set the magnification level.</p>
             </div>
           </article>
 
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - stamps.png" alt="Tampons et repères visuels disponibles dans Fuze" loading="lazy">
+              <img src="/images/Fuze - stamps.png" alt="Stamps and visual markers available in Fuze" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Ajoutez des tampons visuels</h3>
-              <p>Utilisez des repères prêts à l’emploi pour signaler rapidement une information, attirer l’attention ou rendre vos explications plus faciles à comprendre.</p>
+              <h3>Create custom text stamps</h3>
+              <p>Create stamps with your own custom text for a bold visual impact.</p>
             </div>
           </article>
 
           <article class="feature-row">
             <div class="feature-image">
-              <img src="images/Fuze - Save fuze.png" alt="Enregistrement d’un projet Fuze au format .fuze" loading="lazy">
+              <img src="/images/Fuze - Save fuze.png" alt="Saving a Fuze project in .fuze format" loading="lazy">
             </div>
             <div class="feature-copy">
-              <h3>Enregistrez et retrouvez vos projets</h3>
-              <p>Sauvegardez votre travail au format <b>.fuze</b> pour conserver vos images et vos annotations modifiables. Rouvrez votre projet plus tard et reprenez exactement là où vous en étiez.</p>
+              <h3>Save and revisit your projects</h3>
+              <p>Save your work in <b>.fuze</b> format to keep your images and annotations editable. Reopen your project later and pick up right where you left off.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="cta" id="demarrer">
+    <section class="cta" id="get-started">
       <div class="wrap">
         <div class="cta-panel">
-          <div class="kicker" style="color:var(--gold)">Prêt à passer à l’essentiel ?</div>
-          <h2>Une image. Quelques annotations. Et tout devient plus clair.</h2>
-          <p>Essayez une autre façon de partager vos idées : plus visuelle, plus directe et plus facile à comprendre.</p>
+          <div class="kicker" style="color:var(--gold)">Ready to get straight to the point?</div>
+          <h2>One image. A few annotations. Everything becomes clearer.</h2>
+          <p>Try a better way to share your ideas: more visual, more direct and easier to understand.</p>
           <!-- Remplacez #accueil par l'URL réelle de l'application Fuze avant publication. -->
-          <a class="btn btn-yellow" href="fuze.html">Ouvrir Fuze <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-yellow" href="/fuze.html">Open Fuze <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -475,14 +496,14 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <a class="brand footer-brand" href="#accueil"><span class="brand-mark">F</span> fuze</a>
+      <a class="brand footer-brand" href="#home"><span class="brand-mark">F</span> fuze</a>
       <p>
-        <a href="https://fuze-image.fr/">Accueil</a>
-        <a href="confidentialite.html">Confidentialité</a>
-        <a href="tarifs.html">Tarifs</a>
-        <a href="contact.html">Nous contacter</a>
+        <a href="https://fuze-image.fr/">Home</a>
+        <a href="/confidentialite.html">Privacy</a>
+        <a href="/tarifs.html">Pricing</a>
+        <a href="/contact.html">Contact us</a>
       </p>
-      <a href="#accueil">Retour en haut ↑</a>
+      <a href="#home">Back to top ↑</a>
     </div>
   </footer>
 
