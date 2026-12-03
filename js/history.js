@@ -45,6 +45,8 @@ const SERIALIZED_PROPERTIES = [
     "fuzeBorderId",
     "fuzeBorderOwnerId",
     "fuzeBorderShadowOwnerId",
+    "fuzeGroupBorderId",
+    "fuzeGroupBorderShadowOwnerId",
     "fuzeMagnifierId",
     "fuzeMagnifierRole",
     "fuzeMagnifierBorderEnabled",

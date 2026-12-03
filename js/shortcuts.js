@@ -460,6 +460,16 @@ function deleteSelectedObjects() {
 
     // Supprimer l'image, sa bordure et le support noir qui porte son ombre.
     // Ces trois objets forment un seul élément logique dans Fuze.
+    const groupBorderIds = new Set();
+    selected.forEach(object => {
+        if (object.fuzeGroupBorderId) groupBorderIds.add(object.fuzeGroupBorderId);
+        if (object.fuzeGroupBorderShadowOwnerId) groupBorderIds.add(object.fuzeGroupBorderShadowOwnerId);
+    });
+    groupBorderIds.forEach(borderId => {
+        allObjects.filter(item => item.fuzeGroupBorderId === borderId || item.fuzeGroupBorderShadowOwnerId === borderId)
+            .forEach(item => toDelete.add(item));
+    });
+
     const borderIds = new Set();
     selected.forEach(object => {
         if (object.fuzeBorderId) borderIds.add(object.fuzeBorderId);

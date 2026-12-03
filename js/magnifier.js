@@ -80,7 +80,8 @@ function syncMagnifierBorder(object) {
         fill: "rgba(0,0,0,0)",
         stroke: frameColor, strokeWidth: frameWidth,
         strokeUniform: true,
-        shadow: makeMagnifierOuterShadow(), visible: true
+        // Le contour reste décoratif ; l'ombre est portée par l'objet source/lentille.
+        shadow: null, visible: true
     });
     // Le contour est dessiné au-dessus de l'image, mais son centre reste transparent.
     const objectIndex = canvas.getObjects().indexOf(object);
@@ -160,7 +161,7 @@ function restoreMagnifierDecorations() {
         } else if (role.endsWith("-shadow")) {
             object.set({
                 selectable: false, evented: false, hasControls: false, hasBorders: false,
-                hoverCursor: "default", shadow: makeMagnifierOuterShadow()
+                hoverCursor: "default", shadow: null
             });
         }
     });
@@ -175,7 +176,10 @@ function restoreMagnifierDecorations() {
             stroke: object.fuzeMagnifierRole === "lens" ? null : (object.fuzeMagnifierBorderEnabled ? magnifierRgba(object.fuzeMagnifierBorderColor, object.fuzeMagnifierBorderOpacity) : null),
             strokeWidth: object.fuzeMagnifierRole === "lens" ? 0 : (object.fuzeMagnifierBorderEnabled ? object.fuzeMagnifierBorderWidth : 0),
             strokeUniform: true, objectCaching: false, selectable: currentTool === "select", evented: true,
-            perPixelTargetFind: false
+            perPixelTargetFind: false,
+            // Même ombre native que les rectangles et les flèches, directement
+            // sur l'objet Fabric (notamment la fabric.Image de la zone grossie).
+            shadow: makeMagnifierOuterShadow()
         });
         object.setCoords();
         let { shadow } = getMagnifierBorderParts(object);
@@ -214,7 +218,8 @@ function createMagnifierBorder(object, role, enabled, withShadow = false) {
             stroke: magnifierRgba(object.fuzeMagnifierBorderColor || "#4673d2", object.fuzeMagnifierBorderEnabled === false ? 0.85 : (object.fuzeMagnifierBorderOpacity ?? 1)),
             strokeWidth: frameWidth,
             strokeUniform: true,
-            shadow: makeMagnifierOuterShadow(),
+            // Le cadre ne porte plus l'ombre : elle est directement sur l'image.
+            shadow: null,
             selectable: false, evented: false, hasControls: false, hasBorders: false,
             objectCaching: false, fuzeMagnifierId: object.fuzeMagnifierId,
             fuzeMagnifierRole: `${role}-shadow`
@@ -541,6 +546,7 @@ async function finishMagnifierDrawing(rect, style = {}) {
         stroke: null,
         strokeWidth: 0,
         strokeUniform: true,
+        shadow: makeMagnifierOuterShadow(),
         objectCaching: false,
         selectable: true,
         evented: true,
@@ -595,6 +601,8 @@ async function finishMagnifierDrawing(rect, style = {}) {
             stroke: null,
             strokeWidth: 0,
             strokeUniform: true,
+            // L'ombre est appliquée directement à l'image agrandie.
+            shadow: makeMagnifierOuterShadow(),
             objectCaching: false,
             selectable: true,
             evented: true,

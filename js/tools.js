@@ -210,9 +210,17 @@
     ===================================================== */
 
     function addBorderToSelectedImage() {
+        const activeObjects = canvas.getActiveObjects();
         const image = canvas.getActiveObject();
         if (!image) {
-            updateStatus("Sélectionnez une image ou une boîte de zoom");
+            updateStatus("Sélectionnez un ou plusieurs objets");
+            return;
+        }
+
+        // Une sélection multiple reçoit une bordure unique autour de son
+        // périmètre global. La bordure reste indépendante des objets.
+        if (activeObjects.length > 1) {
+            addBorderToSelectedObjects(activeObjects);
             return;
         }
 
@@ -312,6 +320,77 @@
         updateStatus("Bordure ajoutée");
     }
 
+    function addBorderToSelectedObjects(selectedObjects) {
+        const objects = canvas.getObjects();
+        const selected = selectedObjects.filter(object =>
+            object && objects.includes(object) &&
+            !object.fuzeTool?.toLowerCase().includes("border") &&
+            !object.fuzeGroupBorderId && !object.fuzeGroupBorderShadowOwnerId
+        );
+        if (selected.length < 2) {
+            updateStatus(FUZE_LANGUAGE === "en"
+                ? "Select at least two objects"
+                : "Sélectionnez au moins deux objets");
+            return;
+        }
+
+        // Calculer l'emprise globale de la sélection dans les coordonnées du canvas.
+        // Avec une ActiveSelection, Fabric fournit directement son rectangle
+        // englobant dans le repère du canvas.
+        const activeObject = canvas.getActiveObject();
+        const bounds = activeObject?.type === "activeselection"
+            ? [activeObject.getBoundingRect()]
+            : selected.map(object => object.getBoundingRect());
+        const left = Math.min(...bounds.map(rect => rect.left));
+        const top = Math.min(...bounds.map(rect => rect.top));
+        const right = Math.max(...bounds.map(rect => rect.left + rect.width));
+        const bottom = Math.max(...bounds.map(rect => rect.top + rect.height));
+        const strokeWidth = getStrokeWidth();
+        const margin = 10;
+
+        // Rectangle Fabric standard, centré sur le centre géométrique de la
+        // sélection. On utilise originX/Y="center" pour que l'augmentation
+        // de l'épaisseur du trait soit répartie symétriquement sur les quatre
+        // côtés (avec une origine left/top, Fabric peut faire apparaître le
+        // débord supplémentaire vers la droite et le bas).
+        // La face intérieure du trait doit rester à margin pixels des objets.
+        const selectionWidth = right - left;
+        const selectionHeight = bottom - top;
+        const centerX = left + selectionWidth / 2;
+        const centerY = top + selectionHeight / 2;
+        const border = new fabric.Rect({
+            left: centerX,
+            top: centerY,
+            width: Math.max(1, selectionWidth + margin * 2 + strokeWidth),
+            height: Math.max(1, selectionHeight + margin * 2 + strokeWidth),
+            originX: "center",
+            originY: "center",
+            rx: 6,
+            ry: 6,
+            fill: "transparent",
+            stroke: getColor(),
+            strokeWidth,
+            strokeUniform: true,
+            lockUniScaling: false,
+            shadow: makeOuterShapeShadow(),
+            selectable: true,
+            evented: true,
+            fuzeTool: "rectangle"
+        });
+
+        canvas.add(border);
+        // Placer le rectangle tout en bas de la pile : les objets qu'il
+        // encadre restent ainsi directement accessibles à la sélection.
+        canvas.moveObjectTo(border, 0);
+        border.setCoords();
+        canvas.discardActiveObject();
+        canvas.requestRenderAll();
+        saveHistory();
+        updateStatus(FUZE_LANGUAGE === "en"
+            ? "Selection rectangle added — select its outline and press Delete to remove it"
+            : "Rectangle de sélection ajouté — sélectionnez son contour puis Suppr pour le retirer");
+    }
+
     function syncImageBorder(image) {
         if (!image || image.type !== "image" || !image.fuzeBorderId) return;
         const border = canvas.getObjects().find(obj => obj.fuzeBorderOwnerId === image.fuzeBorderId);
@@ -354,6 +433,16 @@
     // alors le support noir par sa position, sa taille, son ombre et son ordre.
     function restoreFuzeBorderObjects() {
         const objects = canvas.getObjects();
+        objects.forEach(object => {
+            if (object.fuzeGroupBorderId) {
+                object.set({ selectable: true, evented: true, hasControls: false, hasBorders: false });
+                object.setCoords();
+            }
+            if (object.fuzeGroupBorderShadowOwnerId) {
+                object.set({ selectable: false, evented: false, hasControls: false, hasBorders: false });
+                object.setCoords();
+            }
+        });
         const images = objects.filter(object =>
             object.type === "image" && object.fuzeBorderId
         );
@@ -824,7 +913,7 @@
                     // Les bordures d'image restent purement décoratives,
                     // même en mode Sélection : le clic traverse la bordure
                     // et cible directement l'image située dessous.
-                    const isDecoration = object.fuzeTool === "border" || object.fuzeBorderOwnerId || object.fuzeMagnifierRole === "connector" || String(object.fuzeMagnifierRole || "").endsWith("-shadow") || String(object.fuzeMagnifierRole || "").endsWith("-border");
+                    const isDecoration = (object.fuzeTool === "border" && object.fuzeTool !== "groupBorder") || object.fuzeBorderOwnerId || object.fuzeGroupBorderShadowOwnerId || object.fuzeMagnifierRole === "connector" || String(object.fuzeMagnifierRole || "").endsWith("-shadow") || String(object.fuzeMagnifierRole || "").endsWith("-border");
                     object.selectable = !isDecoration;
                     object.evented = !isDecoration;
                 }
@@ -847,7 +936,7 @@
                     // Les objets restent détectables (evented) pour distinguer
                     // un clic d'un glissement, mais ne sont pas déplaçables par
                     // Fabric tant qu'un outil de dessin est actif.
-                    const isDecoration = object.fuzeTool === "border" || object.fuzeBorderOwnerId || object.fuzeMagnifierRole === "connector" || String(object.fuzeMagnifierRole || "").endsWith("-shadow") || String(object.fuzeMagnifierRole || "").endsWith("-border");
+                    const isDecoration = (object.fuzeTool === "border" && object.fuzeTool !== "groupBorder") || object.fuzeBorderOwnerId || object.fuzeGroupBorderShadowOwnerId || object.fuzeMagnifierRole === "connector" || String(object.fuzeMagnifierRole || "").endsWith("-shadow") || String(object.fuzeMagnifierRole || "").endsWith("-border");
                     object.selectable = false;
                     object.evented = !isDecoration;
                 }
