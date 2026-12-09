@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Fuze Video – See the Free Image Annotation Tool in Action</title>
+  <meta name="description" content="Watch the Fuze presentation and discover how to capture, annotate and highlight images and screenshots with this free online tool.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://fuze-image.fr/video.html">
+  <link rel="icon" href="favicon.png" type="image/png">
+
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="See Fuze in Action – Video Presentation">
+  <meta property="og:description" content="Discover Fuze, the free online tool for capturing and annotating images and screenshots.">
+  <meta property="og:url" content="https://fuze-image.fr/video.html">
+  <meta property="og:image" content="https://i.ytimg.com/vi/vMWlY5F4MNY/maxresdefault.jpg">
+  <meta property="og:video" content="https://www.youtube.com/embed/vMWlY5F4MNY">
+  <meta property="og:video:type" content="text/html">
+
+  <meta name="twitter:card" content="player">
+  <meta name="twitter:title" content="See Fuze in Action – Video Presentation">
+  <meta name="twitter:description" content="Discover Fuze, the free online tool for capturing and annotating images and screenshots.">
+  <meta name="twitter:image" content="https://i.ytimg.com/vi/vMWlY5F4MNY/maxresdefault.jpg">
+  <meta name="twitter:player" content="https://www.youtube.com/embed/vMWlY5F4MNY">
+  <meta name="twitter:player:width" content="1280">
+  <meta name="twitter:player:height" content="720">
+
+  <!-- Replace the uploadDate value below with the video's actual YouTube publication date (ISO 8601). -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Fuze – Free Online Image and Screenshot Annotation Tool",
+    "description": "Discover Fuze and see how to capture, annotate and highlight images and screenshots with its online tools.",
+    "thumbnailUrl": "https://i.ytimg.com/vi/vMWlY5F4MNY/mqdefault.jpg",
+    "uploadDate": "2026-11-25",
+    "embedUrl": "https://www.youtube.com/embed/vMWlY5F4MNY"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --paper: #F5F0E6;
+      --clay: #A86F4D;
+      --pine: #596B4A;
+      --dark: #30352F;
+      --muted: #62675f;
+      --border: #D6CEC0;
+      --white: #fffdf8;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--dark);
+      font-family: "Work Sans", Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    a { color: inherit; }
+
+    .site-header {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: rgba(245, 240, 230, .96);
+    }
+
+    .header-inner {
+      width: min(1120px, calc(100% - 48px));
+      min-height: 76px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      color: var(--dark);
+      text-decoration: none;
+      font-size: 29px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -1.6px;
+    }
+
+    .brand span { color: var(--clay); }
+
+    .back-link {
+      color: var(--dark);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px solid var(--clay);
+      padding: 5px 0;
+    }
+
+    .back-link:hover { color: var(--clay); }
+
+    main {
+      width: min(1000px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 88px) 0 76px;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto 34px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--pine);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 auto 18px;
+      max-width: 850px;
+      font-size: clamp(34px, 5.5vw, 58px);
+      line-height: 1.08;
+      letter-spacing: -2.4px;
+      font-weight: 800;
+    }
+
+    h1 span { color: var(--clay); }
+
+    .intro p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(16px, 2vw, 19px);
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #20231f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 48px rgba(48, 53, 47, .14);
+    }
+
+    .video-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-caption {
+      margin: 18px auto 0;
+      max-width: 760px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .details {
+      max-width: 760px;
+      margin: 58px auto 0;
+      padding: 30px 32px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .details h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: -.5px;
+    }
+
+    .details p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .cta-wrap {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 7px;
+      background: var(--pine);
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .cta:hover {
+      background: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 20px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--dark);
+      text-decoration-color: var(--clay);
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 600px) {
+      .header-inner {
+        width: calc(100% - 32px);
+        min-height: 66px;
+      }
+
+      .brand { font-size: 26px; }
+
+      main {
+        width: calc(100% - 28px);
+        padding-top: 48px;
+        padding-bottom: 54px;
+      }
+
+      h1 { letter-spacing: -1.5px; }
+
+      .video-frame { border-radius: 8px; }
+
+      .details {
+        margin-top: 42px;
+        padding: 23px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="https://fuze-image.fr/" aria-label="Fuze home">Fuze<span>.</span></a>
+      <a class="back-link" href="https://fuze-image.fr/">Back to Fuze</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">Fuze · Video presentation</p>
+      <h1 id="page-title">See Fuze in <span>action.</span></h1>
+      <p>Discover how Fuze helps you capture, annotate and highlight images and screenshots, so you can show exactly what you mean.</p>
+    </section>
+
+    <section aria-label="Fuze video presentation">
+      <div class="video-frame">
+        <iframe
+          src="https://www.youtube.com/embed/vMWlY5F4MNY?rel=0"
+          title="Fuze – Free Online Image and Screenshot Annotation Tool"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <p class="video-caption">Watch the presentation to explore Fuze's image capture and annotation tools.</p>
+    </section>
+
+    <section class="details" aria-labelledby="about-title">
+      <h2 id="about-title">Make your point clear with Fuze</h2>
+      <p>Fuze is an online image and screenshot annotation tool. Add arrows, text, shapes, highlights, blur effects and callouts to make your explanations easier to understand.</p>
+      <div class="cta-wrap">
+        <a class="cta" href="https://fuze-image.fr/">Discover Fuze</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://fuze-image.fr/">Fuze</a> · Show exactly what you mean. Clearly.
+  </footer>
+</body>
+</html>
