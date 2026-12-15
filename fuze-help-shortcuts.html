@@ -1,7 +1,8 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-    <script>
+<script>
         if (location.protocol !== "file:") {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -18,12 +19,12 @@
             document.head.appendChild(adsScript);
         }
     </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fuze Help</title>
-    <meta name="description" content="Quick start, keyboard shortcuts and advanced tips for Fuze, the online image annotation tool.">
-    <link rel="icon" type="image/png" href="favicon.png">
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fuze Help</title>
+<meta content="Quick start, keyboard shortcuts and advanced tips for Fuze, the online image annotation tool." name="description"/>
+<link href="favicon.png" rel="icon" type="image/png"/>
+<style>
         :root {
             color-scheme: light;
             --page: #f4f1eb;
@@ -90,7 +91,12 @@
         .image-caption { margin: 9px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.45; }
         .shortcut-table { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.5; }
         .shortcut-table th, .shortcut-table td { padding: 9px 8px; border-bottom: 1px solid #efeee9; text-align: left; vertical-align: top; }
-        .shortcut-table th { width: 155px; color: var(--accent); font-weight: 750; white-space: nowrap; }
+        .shortcut-table th { width: 190px; color: var(--accent); font-weight: 600; white-space: normal; }
+        .shortcut-table .keys { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px; white-space: nowrap; }
+        .shortcut-table kbd, .tips kbd { display: inline-grid; min-width: 29px; height: 29px; padding: 0 7px; place-items: center; border: 1px solid #deded8; border-radius: 6px; background: linear-gradient(#fff, #f8f8f5); box-shadow: 0 2px 0 #d0d0ca, 0 3px 6px rgba(31,36,30,.12); color: #252923; font-family: inherit; font-size: 11px; font-weight: 800; line-height: 1; }
+        .key-separator { color: #888e85; font-size: 12px; font-weight: 700; }
+        .key-or { margin: 0 2px; color: #888e85; font-size: 10px; font-weight: 750; text-transform: uppercase; }
+        .key-action { color: var(--muted); font-size: 11px; font-style: italic; font-weight: 600; }
         .shortcut-table tr:last-child th, .shortcut-table tr:last-child td { border-bottom: 0; }
         .shortcut-groups { display: grid; gap: 18px; }
         .shortcut-group h3 {
@@ -167,175 +173,71 @@
             .shortcut { grid-template-columns: minmax(112px, 40%) minmax(0, 1fr); gap: 9px; }
             kbd { min-width: 27px; height: 29px; padding: 0 6px; font-size: 11px; }
             .shortcut-label { font-size: 12px; }
+            .shortcut-table th { width: 1%; }
+            .shortcut-table th, .shortcut-table td { padding: 8px 5px; }
+            .shortcut-table .keys { gap: 3px; }
+            .shortcut-table kbd { min-width: 25px; height: 27px; padding: 0 5px; font-size: 10px; }
         }
     </style>
 </head>
 <body>
 <main>
-    <header class="page-header">
-        <div class="brand"><span class="brand-mark">F</span> <span lang="en">Fuze Help</span><span lang="fr">Aide Fuze</span></div>
-        <h1><span lang="en">Make your images speak.</span><span lang="fr">Faites parler vos images.</span></h1>
-        <p class="intro"><span lang="en">A quick guide to annotating, editing and sharing your images.</span><span lang="fr">Un guide rapide pour annoter, modifier et partager vos images.</span></p>
-    </header>
-
-    <section lang="en" aria-labelledby="quick-start-en">
-        <h2 id="quick-start-en">Quick start</h2>
-        <p class="quick-copy">Paste an image in Fuze, then annotate with arrows, highlights, texts and many more...</p>
-        <img class="hero-image" alt="Fuze key features and associated keyboard shortcuts" src="images/Fuze - features - shortcuts.png">
-        <p class="image-caption">Combine arrows, shapes, highlights and text to make your point clear.</p>
-    </section>
-
-    <section lang="fr" aria-labelledby="quick-start-fr">
-        <h2 id="quick-start-fr">Démarrage rapide</h2>
-        <p class="quick-copy">Collez une image dans Fuze, puis annotez-la avec des flèches, des surlignages, du texte et bien plus encore…</p>
-        <img class="hero-image" alt="Les principales fonctionnalités de Fuze et les raccourcis clavier associés" src="images/Fuze - features - shortcuts.png">
-        <p class="image-caption">Combinez flèches, formes, surlignages et textes pour faire passer votre message.</p>
-    </section>
-
-    <section lang="en" aria-labelledby="toolbar-en">
-        <h2 id="toolbar-en">Toolbar</h2>
-        <img class="hero-image" alt="Fuze toolbar" src="images/Fuze - toolbar.png">
-    </section>
-
-    <section lang="fr" aria-labelledby="toolbar-fr">
-        <h2 id="toolbar-fr">Barre d’outils</h2>
-        <img class="hero-image" alt="Barre d’outils de Fuze" src="images/Fuze - toolbar.png">
-    </section>
-
-    <section lang="en" aria-labelledby="shortcuts-en">
-    <h2 id="shortcuts-en">Shortcuts</h2>
-    <div class="shortcut-groups">
-        <div class="shortcut-group">
-            <h3>Files</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">Ctrl+O</th><td>Open an image file. The image is pasted at the current pointer position. Before opening it, use the image size selector to enlarge or reduce the image.</td></tr>
-                <tr><th scope="row">Ctrl+Shift+O</th><td>Open a Fuze file (.fuze). Reopen a project with its annotations and continue editing it.</td></tr>
-                <tr><th scope="row">Ctrl+Shift+S</th><td>Save the current project as a Fuze file (.fuze) so you can edit it again later.</td></tr>
-                <tr><th scope="row">Ctrl+Alt+C</th><td>Copy the annotated image to the clipboard.</td></tr>
-                <tr><th scope="row">Ctrl+S</th><td>Download the annotated image in PNG format.</td></tr>
-                <tr><th scope="row">Ctrl+Alt+Backspace</th><td>Clear the entire canvas.</td></tr>
-                <tr><th scope="row">?</th><td>Display this help screen.</td></tr>
-              </tbody>
-            </table>
-        </div>
-        <div class="shortcut-group">
-            <h3>Editing</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">S or Esc</th><td>Selection. Deactivate the current tool and return to Selection mode.</td></tr>
-                <tr><th scope="row">T</th><td>Text. Press Esc to exit text editing.</td></tr>
-                <tr><th scope="row">N</th><td>Automatically incremented number to indicate sequence. Stroke thickness applies to the circle around the number; text size applies to the digit inside the circle.</td></tr>
-                <tr><th scope="row">Shift+T</th><td>Stamp. Stroke thickness applies to the border around the stamp text; text size applies to the stamp text.</td></tr>
-                <tr><th scope="row">A</th><td>Smart Arrow, with generous, pleasing shapes. This is the default arrow tool in Fuze.</td></tr>
-                <tr><th scope="row">Shift+A</th><td>Normal Arrow. A more traditional arrow.</td></tr>
-                <tr><th scope="row">Q</th><td>Curved Arrow. An arrow with a Bézier curve.</td></tr>
-                <tr><th scope="row">R</th><td>Rectangle.</td></tr>
-                <tr><th scope="row">C</th><td>Circle.</td></tr>
-                <tr><th scope="row">F</th><td>Felt pen. The stroke is smoothed to produce an elegant line without shaking.</td></tr>
-                <tr><th scope="row">Highlight</th><td>Rectangle with a transparent fill.</td></tr>
-                <tr><th scope="row">B</th><td>Blur. Make sensitive information unreadable.</td></tr>
-                <tr><th scope="row">Z</th><td>Zoom. Enlarge an area. You can increase or decrease the zoom area’s size. To avoid distorting the enlarged area, hold Shift while resizing it.</td></tr>
-                <tr><th scope="row">O</th><td>Border around an image or the zoom area. You can adjust the border’s size and color.</td></tr>
-                <tr><th scope="row">P</th><td>Eyedropper. Pick a color and apply it to the currently selected object.</td></tr>
-              </tbody>
-            </table>
-        </div>
-        <div class="shortcut-group">
-            <h3>Other</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">Ctrl+A</th><td>Select all objects on the canvas.</td></tr>
-                <tr><th scope="row">Shift + drag</th><td>Use a 10-pixel grid when moving objects.</td></tr>
-                <tr><th scope="row">Ctrl + drag an arrow handle</th><td>Constrain the arrow angle to 10° increments.</td></tr>
-                <tr><th scope="row">Alt + drag an arrow handle</th><td>Keep the arrow’s current length.</td></tr>
-                <tr><th scope="row">Ctrl + Shift + Alt</th><td>Combine all three arrow-handle effects: 10-pixel movement grid, 10° angle increments and constant arrow length.</td></tr>
-              </tbody>
-            </table>
-        </div>
-    </div>
+<header class="page-header">
+<div class="brand"><span class="brand-mark">F</span> <span lang="en">Fuze Help</span><span lang="fr">Aide Fuze</span></div>
+<h1><span lang="en">Make your images speak.</span><span lang="fr">Faites parler vos images.</span></h1>
+<p class="intro"><span lang="en">A quick guide to annotating, editing and sharing your images.</span><span lang="fr">Un guide rapide pour annoter, modifier et partager vos images.</span></p>
+</header>
+<section aria-labelledby="quick-start-en" lang="en">
+<h2 id="quick-start-en">Quick start</h2>
+<p class="quick-copy">Paste an image in Fuze, then annotate with arrows, highlights, texts and many more...</p>
+<img alt="Fuze key features and associated keyboard shortcuts" class="hero-image" src="images/Fuze - features - shortcuts.png"/>
+<p class="image-caption">Combine arrows, shapes, highlights and text to make your point clear.</p>
 </section>
-
-<section lang="fr" aria-labelledby="shortcuts-fr">
-    <h2 id="shortcuts-fr">Raccourcis clavier</h2>
-    <div class="shortcut-groups">
-        <div class="shortcut-group">
-            <h3>Fichier</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">Ctrl+O</th><td>Ouvrir un fichier image. L'image sera copiée à la position actuelle du curseur. Avant d'ouvrir l'image, la sélection de la taille permet de l'agrandir ou de la réduire.</td></tr>
-                <tr><th scope="row">Ctrl+Shift+O</th><td>Ouvrir un fichier Fuze (.fuze). Permet de reprendre un projet avec ses annotations et de continuer à le modifier.</td></tr>
-                <tr><th scope="row">Ctrl+Shift+S</th><td>Enregistrer le projet actuel dans un fichier Fuze (.fuze) pour pouvoir le modifier plus tard.</td></tr>
-                <tr><th scope="row">Ctrl+Alt+C</th><td>Copier l'image annotée dans le presse-papiers.</td></tr>
-                <tr><th scope="row">Ctrl+S</th><td>Télécharger l'image annotée au format PNG.</td></tr>
-                <tr><th scope="row">Ctrl+Alt+Backspace</th><td>Effacer entièrement le canvas.</td></tr>
-                <tr><th scope="row">?</th><td>Afficher cet écran d'aide.</td></tr>
-              </tbody>
-            </table>
-        </div>
-        <div class="shortcut-group">
-            <h3>Édition</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">S ou Échap</th><td>Sélection. Désactive l'outil en cours et revient en mode Sélection.</td></tr>
-                <tr><th scope="row">T</th><td>Texte. Pour sortir de l'édition du texte, appuyez sur Échap.</td></tr>
-                <tr><th scope="row">N</th><td>Numéro incrémenté automatiquement pour indiquer une séquentialité. L'épaisseur du trait s'applique au cercle autour du numéro ; la taille du texte s'applique au chiffre à l'intérieur du cercle.</td></tr>
-                <tr><th scope="row">Shift+T</th><td>Tampon. L'épaisseur du trait s'applique au contour autour du texte du tampon ; la taille du texte s'applique au texte du tampon.</td></tr>
-                <tr><th scope="row">A</th><td>Flèche Smart, avec des formes généreuses et agréables à regarder. C’est la flèche standard de Fuze.</td></tr>
-                <tr><th scope="row">Shift+A</th><td>Flèche normale. Une flèche plus classique.</td></tr>
-                <tr><th scope="row">Q</th><td>Flèche courbe. Une flèche avec une courbe de Bézier.</td></tr>
-                <tr><th scope="row">R</th><td>Rectangle.</td></tr>
-                <tr><th scope="row">C</th><td>Cercle.</td></tr>
-                <tr><th scope="row">F</th><td>Feutre. Le tracé est corrigé pour garantir un trait élégant sans tremblement.</td></tr>
-                <tr><th scope="row">Highlight</th><td>Rectangle avec transparence à l’intérieur.</td></tr>
-                <tr><th scope="row">B</th><td>Brouillage, pour rendre illisibles les informations sensibles.</td></tr>
-                <tr><th scope="row">Z</th><td>Zoom pour agrandir une zone. La zone de grossissement peut être agrandie ou réduite. Pour ne pas la déformer, maintenez Shift pendant le redimensionnement.</td></tr>
-                <tr><th scope="row">O</th><td>Bordure autour d'une image ou de la zone de grossissement. La taille et la couleur de la bordure peuvent être ajustées.</td></tr>
-                <tr><th scope="row">P</th><td>Pipette pour prélever une couleur et l’appliquer à l’objet actuellement sélectionné.</td></tr>
-              </tbody>
-            </table>
-        </div>
-        <div class="shortcut-group">
-            <h3>Autres</h3>
-            <table class="shortcut-table">
-              <tbody>
-                <tr><th scope="row">Ctrl+A</th><td>Sélectionner tous les objets du canvas.</td></tr>
-                <tr><th scope="row">Shift + déplacement</th><td>Utiliser une grille de 10 pixels pour les déplacements.</td></tr>
-                <tr><th scope="row">Ctrl + déplacement d'une poignée de flèche</th><td>Conserver des angles de 10° pour la flèche.</td></tr>
-                <tr><th scope="row">Alt + déplacement d'une poignée de flèche</th><td>Conserver la longueur actuelle de la flèche.</td></tr>
-                <tr><th scope="row">Ctrl + Shift + Alt</th><td>Conjuguer les trois effets sur les poignées de flèche : grille de déplacement de 10 pixels, angles par pas de 10° et conservation de la longueur.</td></tr>
-              </tbody>
-            </table>
-        </div>
-    </div>
+<section aria-labelledby="quick-start-fr" lang="fr">
+<h2 id="quick-start-fr">Démarrage rapide</h2>
+<p class="quick-copy">Collez une image dans Fuze, puis annotez-la avec des flèches, des surlignages, du texte et bien plus encore…</p>
+<img alt="Les principales fonctionnalités de Fuze et les raccourcis clavier associés" class="hero-image" src="images/Fuze - features - shortcuts.png"/>
+<p class="image-caption">Combinez flèches, formes, surlignages et textes pour faire passer votre message.</p>
 </section>
-
-    <section lang="en" aria-labelledby="advanced-en">
-        <h2 id="advanced-en">Tips &amp; advanced features</h2>
-        <div class="tips">
-            <article class="tip"><span class="tip-icon">✦</span><div><h3>Keep your tool active</h3><p>Annotation tools stay active after you use them, so you can add several objects in a row. Press <kbd>S</kbd> or <kbd>Esc</kbd> to return to Selection.</p></div></article>
-            <article class="tip"><span class="tip-icon">↖</span><div><h3>Paste exactly where you want</h3><p>When you paste an image or copied objects, the centre of the pasted content is placed at your mouse pointer. The relative positions of objects in a multi-selection are preserved.</p></div></article>
-            <article class="tip"><span class="tip-icon">↗</span><div><h3>Rotate an arrow without changing its length</h3><p>Hold <kbd>Alt</kbd> while dragging an arrow endpoint to rotate the arrow around its opposite endpoint. Add <kbd>Ctrl</kbd> to snap the rotation in 10° increments. Works with normal and Smart Arrows.</p></div></article>
-            <article class="tip"><span class="tip-icon">⌖</span><div><h3>Switch back to Selection instantly</h3><p>When a drawing tool is active, click an existing object to return to Selection and work with that object.</p></div></article>
-        </div>
-    </section>
-
-    <section lang="fr" aria-labelledby="advanced-fr">
-        <h2 id="advanced-fr">Astuces et fonctionnalités avancées</h2>
-        <div class="tips">
-            <article class="tip"><span class="tip-icon">✦</span><div><h3>Conservez votre outil actif</h3><p>Les outils d’annotation restent actifs après leur utilisation : vous pouvez ajouter plusieurs objets à la suite. Appuyez sur <kbd>S</kbd> ou <kbd>Échap</kbd> pour revenir à la Sélection.</p></div></article>
-            <article class="tip"><span class="tip-icon">↖</span><div><h3>Collez exactement où vous le souhaitez</h3><p>Lors du collage d’une image ou d’objets copiés, le centre du contenu collé se place sous le pointeur de la souris. Les positions relatives des objets d’une sélection multiple sont conservées.</p></div></article>
-            <article class="tip"><span class="tip-icon">↗</span><div><h3>Faites pivoter une flèche sans changer sa longueur</h3><p>Maintenez <kbd>Alt</kbd> pendant le déplacement d’une extrémité pour faire pivoter la flèche autour de l’autre extrémité. Ajoutez <kbd>Ctrl</kbd> pour contraindre la rotation par pas de 10°. Fonctionne avec les flèches normales et les Smart Arrows.</p></div></article>
-            <article class="tip"><span class="tip-icon">⌖</span><div><h3>Revenez rapidement à la Sélection</h3><p>Lorsqu’un outil de dessin est actif, cliquez sur un objet existant pour revenir automatiquement à la Sélection et le manipuler.</p></div></article>
-        </div>
-    </section>
-
-    <footer>
-        <span lang="en">Fuze — online image annotation tool.</span>
-        <span lang="fr">Fuze — outil d’annotation d’images en ligne.</span>
-    </footer>
+<section aria-labelledby="toolbar-en" lang="en">
+<h2 id="toolbar-en">Toolbar</h2>
+<img alt="Fuze toolbar" class="hero-image" src="images/Fuze - toolbar.png"/>
+</section>
+<section aria-labelledby="toolbar-fr" lang="fr">
+<h2 id="toolbar-fr">Barre d’outils</h2>
+<img alt="Barre d’outils de Fuze" class="hero-image" src="images/Fuze - toolbar.png"/>
+</section>
+<section aria-labelledby="shortcuts-en" lang="en">
+<h2 id="shortcuts-en">Shortcuts</h2>
+<div class="shortcut-groups"><div class="shortcut-group"><h3>Files</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>O</kbd></span></th><td>Open an image file. The image is pasted at the current pointer position. Use the image size selector to enlarge or reduce it before opening.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>O</kbd></span></th><td>Open a Fuze project (.fuze), including its annotations, so you can continue editing.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>S</kbd></span></th><td>Save the current project as a Fuze file (.fuze) for later editing.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>S</kbd></span></th><td>Download the annotated image as a PNG file.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Alt</kbd><span class="key-separator">+</span><kbd>C</kbd></span></th><td>Copy the annotated canvas image to the system clipboard.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>C</kbd></span></th><td>Copy the selected Fuze object(s) to Fuze’s internal clipboard.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>V</kbd></span></th><td>Paste an image from the system clipboard or paste object(s) copied within Fuze.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Alt</kbd><span class="key-separator">+</span><kbd>Backspace</kbd></span></th><td>Clear the entire canvas.</td></tr><tr><th scope="row"><span class="keys"><kbd>?</kbd></span></th><td>Display this help screen.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Editing</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>S</kbd><span class="key-or">or</span><kbd>Esc</kbd></span></th><td>Selection. Deactivate the current tool and return to Selection mode.</td></tr><tr><th scope="row"><span class="keys"><kbd>T</kbd></span></th><td>Text. Press Esc to exit text editing.</td></tr><tr><th scope="row"><span class="keys"><kbd>K</kbd></span></th><td>Callout. Create a callout with an anchor and a text box.</td></tr><tr><th scope="row"><span class="keys"><kbd>N</kbd></span></th><td>Add an automatically incremented number to indicate a sequence.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><kbd>T</kbd></span></th><td>Stamp. Create text as a stamp.</td></tr><tr><th scope="row"><span class="keys"><kbd>A</kbd></span></th><td>Smart Arrow, with generous, smooth shapes. This is the default arrow tool.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><kbd>A</kbd></span></th><td>Normal Arrow. A more traditional arrow.</td></tr><tr><th scope="row"><span class="keys"><kbd>Q</kbd></span></th><td>Curved Arrow. Draw an arrow with a Bézier curve.</td></tr><tr><th scope="row"><span class="keys"><kbd>R</kbd></span></th><td>Rectangle.</td></tr><tr><th scope="row"><span class="keys"><kbd>C</kbd></span></th><td>Circle.</td></tr><tr><th scope="row"><span class="keys"><kbd>F</kbd></span></th><td>Felt pen. The stroke is smoothed to produce an elegant line.</td></tr><tr><th scope="row"><span class="keys"><kbd>H</kbd></span></th><td>Highlight. Draw a rectangle with a transparent fill.</td></tr><tr><th scope="row"><span class="keys"><kbd>B</kbd></span></th><td>Blur. Make sensitive information unreadable.</td></tr><tr><th scope="row"><span class="keys"><kbd>Z</kbd></span></th><td>Zoom. Enlarge an area. Hold Shift while resizing to preserve its proportions.</td></tr><tr><th scope="row"><span class="keys"><kbd>O</kbd></span></th><td>Add or adjust a border around a selected image, zoom area, or group of multiple selected objects.</td></tr><tr><th scope="row"><span class="keys"><kbd>P</kbd></span></th><td>Eyedropper. Pick a color and apply it to the currently selected object.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Selection &amp; object editing</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>A</kbd></span></th><td>Select all visible objects on the canvas.</td></tr><tr><th scope="row"><span class="keys"><kbd>Delete</kbd></span></th><td>Delete the selected object(s).</td></tr><tr><th scope="row"><span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></span></th><td>Move the selected object(s) by 1 pixel in the chosen direction.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>↑</kbd></span></th><td>Bring the selected object(s) forward in the stacking order.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>↓</kbd></span></th><td>Send the selected object(s) backward in the stacking order.</td></tr><tr><th scope="row"><span class="keys"><kbd>J</kbd></span></th><td>Cycle the selected text object's alignment: center, left, then right.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Use a 10-pixel grid when moving objects.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Arrow handles</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Constrain an arrow handle to 10° angle increments.</td></tr><tr><th scope="row"><span class="keys"><kbd>Alt</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Rotate an arrow around its opposite endpoint while keeping its length unchanged.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>Alt</kbd></span></th><td>Combine the arrow-handle constraints: 10-pixel movement grid, 10° angle increments and constant arrow length.</td></tr></tbody></table></div><div class="shortcut-group"><h3>History</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Z</kbd></span></th><td>Undo the last action.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Y</kbd><span class="key-or">or</span><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>Z</kbd></span></th><td>Redo the last undone action.</td></tr></tbody></table></div></div>
+</section>
+<section aria-labelledby="shortcuts-fr" lang="fr">
+<h2 id="shortcuts-fr">Raccourcis clavier</h2>
+<div class="shortcut-groups"><div class="shortcut-group"><h3>Fichier</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>O</kbd></span></th><td>Ouvrir un fichier image. L’image est insérée à la position actuelle du pointeur. Utilisez le sélecteur de taille pour l’agrandir ou la réduire avant l’ouverture.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>O</kbd></span></th><td>Ouvrir un projet Fuze (.fuze), avec ses annotations, pour continuer à le modifier.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>S</kbd></span></th><td>Enregistrer le projet actuel dans un fichier Fuze (.fuze) pour pouvoir le modifier plus tard.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>S</kbd></span></th><td>Télécharger l’image annotée au format PNG.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Alt</kbd><span class="key-separator">+</span><kbd>C</kbd></span></th><td>Copier l’image annotée du canvas dans le presse-papiers système.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>C</kbd></span></th><td>Copier le ou les objets sélectionnés dans le presse-papiers interne de Fuze.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>V</kbd></span></th><td>Coller une image depuis le presse-papiers système ou coller les objets copiés dans Fuze.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Alt</kbd><span class="key-separator">+</span><kbd>Backspace</kbd></span></th><td>Effacer entièrement le canvas.</td></tr><tr><th scope="row"><span class="keys"><kbd>?</kbd></span></th><td>Afficher cet écran d’aide.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Édition</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>S</kbd><span class="key-or">or</span><kbd>Esc</kbd></span></th><td>Sélection. Désactive l’outil en cours et revient au mode Sélection.</td></tr><tr><th scope="row"><span class="keys"><kbd>T</kbd></span></th><td>Texte. Appuyez sur Échap pour quitter l’édition du texte.</td></tr><tr><th scope="row"><span class="keys"><kbd>K</kbd></span></th><td>Bulle. Créer une bulle avec un point d’ancrage et une zone de texte.</td></tr><tr><th scope="row"><span class="keys"><kbd>N</kbd></span></th><td>Ajouter un numéro automatiquement incrémenté pour indiquer une séquence.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><kbd>T</kbd></span></th><td>Tampon. Créer un texte sous forme de tampon.</td></tr><tr><th scope="row"><span class="keys"><kbd>A</kbd></span></th><td>Flèche Smart, aux formes généreuses et fluides. C’est la flèche standard de Fuze.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><kbd>A</kbd></span></th><td>Flèche normale, de forme plus classique.</td></tr><tr><th scope="row"><span class="keys"><kbd>Q</kbd></span></th><td>Flèche courbe avec une courbe de Bézier.</td></tr><tr><th scope="row"><span class="keys"><kbd>R</kbd></span></th><td>Rectangle.</td></tr><tr><th scope="row"><span class="keys"><kbd>C</kbd></span></th><td>Cercle.</td></tr><tr><th scope="row"><span class="keys"><kbd>F</kbd></span></th><td>Feutre. Le tracé est lissé pour produire un trait élégant.</td></tr><tr><th scope="row"><span class="keys"><kbd>H</kbd></span></th><td>Surlignage. Tracer un rectangle avec un remplissage transparent.</td></tr><tr><th scope="row"><span class="keys"><kbd>B</kbd></span></th><td>Brouillage. Rendre illisibles les informations sensibles.</td></tr><tr><th scope="row"><span class="keys"><kbd>Z</kbd></span></th><td>Zoom. Agrandir une zone. Maintenez Shift pendant le redimensionnement pour conserver ses proportions.</td></tr><tr><th scope="row"><span class="keys"><kbd>O</kbd></span></th><td>Ajouter ou ajuster une bordure autour d’une image, d’une zone de zoom ou d’un groupe de plusieurs objets sélectionnés.</td></tr><tr><th scope="row"><span class="keys"><kbd>P</kbd></span></th><td>Pipette. Prélever une couleur et l’appliquer à l’objet sélectionné.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Sélection et modification</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>A</kbd></span></th><td>Sélectionner tous les objets visibles du canvas.</td></tr><tr><th scope="row"><span class="keys"><kbd>Delete</kbd></span></th><td>Supprimer le ou les objets sélectionnés.</td></tr><tr><th scope="row"><span class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd></span></th><td>Déplacer le ou les objets sélectionnés d’un pixel dans la direction choisie.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>↑</kbd></span></th><td>Avancer le ou les objets sélectionnés dans l’ordre de superposition.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>↓</kbd></span></th><td>Reculer le ou les objets sélectionnés dans l’ordre de superposition.</td></tr><tr><th scope="row"><span class="keys"><kbd>J</kbd></span></th><td>Faire défiler l’alignement du texte sélectionné : centré, gauche, puis droite.</td></tr><tr><th scope="row"><span class="keys"><kbd>Shift</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Utiliser une grille de 10 pixels pour déplacer les objets.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Poignées des flèches</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Contraindre l’angle d’une poignée de flèche par pas de 10°.</td></tr><tr><th scope="row"><span class="keys"><kbd>Alt</kbd><span class="key-separator">+</span><span class="key-action">drag</span></span></th><td>Faire pivoter une flèche autour de son autre extrémité sans modifier sa longueur.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>Alt</kbd></span></th><td>Combiner les contraintes : grille de déplacement de 10 pixels, angles par pas de 10° et longueur constante.</td></tr></tbody></table></div><div class="shortcut-group"><h3>Historique</h3><table class="shortcut-table"><tbody><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Z</kbd></span></th><td>Annuler la dernière action.</td></tr><tr><th scope="row"><span class="keys"><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Y</kbd><span class="key-or">or</span><kbd>Ctrl</kbd><span class="key-separator">+</span><kbd>Shift</kbd><span class="key-separator">+</span><kbd>Z</kbd></span></th><td>Rétablir la dernière action annulée.</td></tr></tbody></table></div></div>
+</section>
+<section aria-labelledby="advanced-en" lang="en">
+<h2 id="advanced-en">Tips &amp; advanced features</h2>
+<div class="tips">
+<article class="tip"><span class="tip-icon">✦</span><div><h3>Keep your tool active</h3><p>Annotation tools stay active after you use them, so you can add several objects in a row. Press <kbd>S</kbd> or <kbd>Esc</kbd> to return to Selection.</p></div></article>
+<article class="tip"><span class="tip-icon">↖</span><div><h3>Paste exactly where you want</h3><p>When you paste an image or copied objects, the centre of the pasted content is placed at your mouse pointer. The relative positions of objects in a multi-selection are preserved.</p></div></article>
+<article class="tip"><span class="tip-icon">↗</span><div><h3>Rotate an arrow without changing its length</h3><p>Hold <kbd>Alt</kbd> while dragging an arrow endpoint to rotate the arrow around its opposite endpoint. Add <kbd>Ctrl</kbd> to snap the rotation in 10° increments. Works with normal and Smart Arrows.</p></div></article>
+<article class="tip"><span class="tip-icon">⌖</span><div><h3>Switch back to Selection instantly</h3><p>When a drawing tool is active, click an existing object to return to Selection and work with that object.</p></div></article>
+</div>
+</section>
+<section aria-labelledby="advanced-fr" lang="fr">
+<h2 id="advanced-fr">Astuces et fonctionnalités avancées</h2>
+<div class="tips">
+<article class="tip"><span class="tip-icon">✦</span><div><h3>Conservez votre outil actif</h3><p>Les outils d’annotation restent actifs après leur utilisation : vous pouvez ajouter plusieurs objets à la suite. Appuyez sur <kbd>S</kbd> ou <kbd>Échap</kbd> pour revenir à la Sélection.</p></div></article>
+<article class="tip"><span class="tip-icon">↖</span><div><h3>Collez exactement où vous le souhaitez</h3><p>Lors du collage d’une image ou d’objets copiés, le centre du contenu collé se place sous le pointeur de la souris. Les positions relatives des objets d’une sélection multiple sont conservées.</p></div></article>
+<article class="tip"><span class="tip-icon">↗</span><div><h3>Faites pivoter une flèche sans changer sa longueur</h3><p>Maintenez <kbd>Alt</kbd> pendant le déplacement d’une extrémité pour faire pivoter la flèche autour de l’autre extrémité. Ajoutez <kbd>Ctrl</kbd> pour contraindre la rotation par pas de 10°. Fonctionne avec les flèches normales et les Smart Arrows.</p></div></article>
+<article class="tip"><span class="tip-icon">⌖</span><div><h3>Revenez rapidement à la Sélection</h3><p>Lorsqu’un outil de dessin est actif, cliquez sur un objet existant pour revenir automatiquement à la Sélection et le manipuler.</p></div></article>
+</div>
+</section>
+<footer>
+<span lang="en">Fuze — online image annotation tool.</span>
+<span lang="fr">Fuze — outil d’annotation d’images en ligne.</span>
+</footer>
 </main>
-
 <script>
     (() => {
         const languages = navigator.languages?.length
@@ -355,6 +257,5 @@
         document.title = language === "fr" ? "Aide Fuze" : "Fuze Help";
     })();
 </script>
-
 </body>
 </html>
